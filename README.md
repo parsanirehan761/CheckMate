@@ -1,11 +1,20 @@
-<div align="center">
+# CheckMate
+**Plan Better. Work Smarter. Achieve More.**
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+CheckMate is a native Android task management and productivity platform combining strategic workflow features with a **Hand-Drawn Sketch × Graph Paper × Wireframe** design system.
 
-  <h1>Built with AI Studio</h2>
+## Brand Identity
+- **Name:** CheckMate
+- **Tagline:** Plan Better. Work Smarter. Achieve More.
+- **Logo:** Minimalist geometric chess-crown and knight silhouette integrated with a sweeping checkmark and drafting amber accent dot.
+- **Palette:** Warm cream paper (`#F5F3EC` / `#FFFEFA`), blueprint blue (`#486B94`), drafting amber (`#D58A4B`), sage green (`#78977C`), muted crimson (`#C56D65`), and Dark Draft mode (`#171916` / `#22251F`).
+- **Typography:** Space Grotesk (headings), Inter (body), Caveat (annotations), IBM Plex Mono (technical tags).
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Features
+- Google Sign-In via Jetpack Credential Manager & Cloud Firestore real-time sync
+- 3-step onboarding with optional starter blueprint templates
+- Dashboard ("Your Productivity Workspace") with KPIs, completion ring, weekly chart, priority split, today's schedule, and project progress
+- Tasks ("Stay on Track") across **List**, **Kanban**, **Calendar**, **Timeline**, and **Table** views with filters, search, subtasks, comments, labels, and recurrence
+- Projects ("Make Every Move Count") with color accents, milestones, and deliverables
+- Focus Mode ("Focus. Execute. Complete.") Pomodoro timer with linked tasks and session logging
+- Habits Tracker, Goals & Milestones, Daily Planner, Team Workspaces (RBAC), Analytics, Notifications, Command Palette, and Light/Dark Draft mode settings

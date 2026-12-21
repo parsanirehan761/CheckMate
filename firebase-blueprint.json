@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, workspace preferences, and onboarding state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (private to owner)." },
+        "roleTitle": { "type": "string", "description": "Role or craft title, e.g., Product Designer." },
+        "dailyGoalCount": { "type": "integer", "description": "Daily completed task target." },
+        "onboardingDone": { "type": "boolean", "description": "Whether onboarding flow was completed." },
+        "streakCount": { "type": "integer", "description": "Consecutive productive days." },
+        "lastActiveDate": { "type": "string", "description": "ISO date of last productive activity." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": ["userId", "displayName", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "User task record with subtasks, labels, comments, schedule, and time tracking.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["BACKLOG", "TODO", "IN_PROGRESS", "IN_REVIEW", "COMPLETED"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "category": { "type": "string" },
+        "projectId": { "type": "string" },
+        "dueDateEpoch": { "type": "integer" },
+        "startDateEpoch": { "type": "integer" },
+        "estimatedMinutes": { "type": "integer" },
+        "actualMinutes": { "type": "integer" },
+        "labels": { "type": "array" },
+        "subtasks": { "type": "array" },
+        "comments": { "type": "array" },
+        "recurring": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY", "MONTHLY"] },
+        "assigneeName": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "status", "priority", "archived", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Project container with color, milestones, members, and status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "ON_HOLD", "COMPLETED", "ARCHIVED"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "startDateEpoch": { "type": "integer" },
+        "endDateEpoch": { "type": "integer" },
+        "ownerName": { "type": "string" },
+        "members": { "type": "array" },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "colorHex", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "Daily or weekly habit with streak tracking and completion dates.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["DAILY", "WEEKLY"] },
+        "targetPerPeriod": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "colorHex": { "type": "string" },
+        "completedDates": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "frequency", "targetPerPeriod", "streakCount", "bestStreak", "colorHex", "completedDates", "createdAt", "updatedAt"]
+    },
+    "GoalItem": {
+      "title": "GoalItem",
+      "description": "Measurable goal with milestones and quantitative progress.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "targetValue": { "type": "integer" },
+        "currentValue": { "type": "integer" },
+        "unit": { "type": "string" },
+        "dueDateEpoch": { "type": "integer" },
+        "colorHex": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "ACHIEVED", "PAUSED"] },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "targetValue", "currentValue", "unit", "status", "colorHex", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro or deep work focus session log.",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["FOCUS", "SHORT_BREAK", "LONG_BREAK"] },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["durationMinutes", "mode", "completed", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification and workspace activity record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["TASK", "PROJECT", "HABIT", "GOAL", "FOCUS", "TEAM"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "read", "createdAt", "updatedAt"]
+    },
+    "TimeBlock": {
+      "title": "TimeBlock",
+      "description": "Daily planner schedule block.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startHour": { "type": "integer" },
+        "startMinute": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "colorHex": { "type": "string" },
+        "taskId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "dateIso", "startHour", "startMinute", "durationMinutes", "colorHex", "createdAt", "updatedAt"]
+    },
+    "TeamWorkspace": {
+      "title": "TeamWorkspace",
+      "description": "Shared collaborative team workspace with role map.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberEmails": { "type": "array" },
+        "memberRoles": { "type": "object" },
+        "inviteCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "memberUids", "inviteCode", "createdAt", "updatedAt"]
+    },
+    "WorkspaceActivity": {
+      "title": "WorkspaceActivity",
+      "description": "Activity feed entry inside a shared workspace.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "action": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "action", "memberUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user profile and onboarding preferences." },
+    "/users/{userId}/tasks/{taskId}": { "schema": "TaskItem", "description": "User's personal tasks and subtasks." },
+    "/users/{userId}/projects/{projectId}": { "schema": "ProjectItem", "description": "User's projects and milestones." },
+    "/users/{userId}/habits/{habitId}": { "schema": "HabitItem", "description": "User's tracked daily/weekly habits." },
+    "/users/{userId}/goals/{goalId}": { "schema": "GoalItem", "description": "User's measurable goals." },
+    "/users/{userId}/focusSessions/{sessionId}": { "schema": "FocusSession", "description": "User's Pomodoro focus session logs." },
+    "/users/{userId}/notifications/{notificationId}": { "schema": "NotificationItem", "description": "User's notifications." },
+    "/users/{userId}/timeBlocks/{blockId}": { "schema": "TimeBlock", "description": "User's daily planner time blocks." },
+    "/workspaces/{workspaceId}": { "schema": "TeamWorkspace", "description": "Shared team workspaces with RBAC." },
+    "/workspaces/{workspaceId}/activities/{activityId}": { "schema": "WorkspaceActivity", "description": "Shared workspace activity feed." }
+  }
+}

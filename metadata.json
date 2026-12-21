@@ -1,0 +1,6 @@
+{
+  "name": "CheckMate",
+  "description": "Strategic hand-drawn sketch and wireframe productivity platform — Plan Better. Work Smarter. Achieve More. Manage tasks, projects, Kanban boards, calendar schedules, habits, goals, and focus sessions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
